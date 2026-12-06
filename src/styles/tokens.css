@@ -1,0 +1,335 @@
+/*
+ * Lowpoint — design tokens (Yardage Book).
+ * The ONLY file with raw colours, fonts, sizes and spacing.
+ *
+ * The idea: a caddie's yardage book — plain paper, pencil-graphite ink, hand-drawn holes with contour
+ * rings round the greens, every distance written in figures. The reading pages are YARDAGE PAPER with
+ * GRAPHITE INK; four bands are PETROL, the range at dusk (your shots, the scorecard's header row, the
+ * booking band, the footer). One accent, owner-editable — PIN-FLAG YELLOW — carries ink text: every
+ * main button, the flag in the drawings, the highlighter stroke under emphasised words, the chosen
+ * answer, day and time. It is never small text on paper; on petrol it may colour display words.
+ *
+ * Type: Zilla Slab — a sturdy, sporting slab — for headings, the wordmark and big figures, its italic
+ * for emphasis; Public Sans for reading, buttons and labels; Azeret Mono for every measured figure. The
+ * one ornament is the CONTOUR: a green drawn as rings round a pin, a yellow flag on the pin.
+ *
+ * Token names are shared with the other Niche Pack starters (so booking.css reads the same
+ * everywhere); the comments say what each one is here.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --paper: #f2f0e7;          /* yardage paper — the reading pages */
+  --paper-2: #e8e4d6;        /* page shade: how a lesson goes, the questions */
+  --raised: #fcfbf6;         /* card: the yardage card, the scorecard, inputs, the booking sheet */
+  --oat: #efece1;            /* the booking summary */
+  --oat-deep: #dcd7c6;       /* frames while loading, skeletons */
+  --sage-100: #ebe8dc;
+  --sage-200: #f8ecb6;       /* tags, done steps, selection (a pin-flag wash) */
+  --rule: #cfcab9;           /* hairlines (decorative) */
+  --line-input: #66695d;     /* input and icon-button borders (≥ 3:1) */
+  --line-soft: #8a8b7e;
+  --mark: #3f7a3a;           /* the "open" dot */
+  --ink: #1a2422;            /* graphite ink — 14.6:1 on paper */
+  --ink-soft: #34403d;       /* reading text — 10.1:1 */
+  --muted: #5b6662;          /* secondary text — 5.6:1 on paper, 5.0:1 on page shade */
+  --clay: #a3301c;           /* errors only (with words, never colour alone) */
+  --honey-wash: #f2f0e7;
+  --scrim: rgb(26 36 34 / 0.1);
+  --veil: rgb(10 20 22 / 0.66);
+  /* Drawing only — the holes, the contours, the greens: never text. */
+  --contour: #6f8c63;
+  --fairway: #cfdbbf;
+  --sand: #e6d8b4;
+  --clay-wash: color-mix(in oklab, var(--clay) 6%, var(--raised));
+  --mark-halo: color-mix(in oklab, var(--mark) 22%, transparent);
+  --grass: var(--ink);
+
+  /* Petrol: the range at dusk (fixed) — your shots, the scorecard's header, the booking band, the
+     sheet header, the footer. */
+  --spruce: #11262b;
+  --spruce-2: #183238;
+  --spruce-3: #22404a;
+  --on-spruce: #f2f0e7;      /* 14.9:1 on petrol */
+  --on-spruce-soft: #c4cfcc; /* 10.4:1 */
+  --on-spruce-faint: #94a6a3; /* 6.4:1 */
+  --spruce-line: rgb(242 240 231 / 0.14);
+  --chalk-line: rgb(242 240 231 / 0.4);
+  --draw-line: #34403d;
+  --draw-fill: #fcfbf6;
+  --draw-fill-dark: #183238;
+
+  /* Kept for the shared booking styles. */
+  --skin: var(--paper-2);
+  --skin-2: var(--oat-deep);
+  --on-skin: var(--ink);
+  --on-skin-soft: var(--muted);
+  --skin-line: rgb(26 36 34 / 0.14);
+  --birch: var(--paper-2);
+  --birch-deep: var(--oat-deep);
+  --on-birch: var(--ink);
+  --on-birch-soft: var(--muted);
+  --lime: var(--paper-2);
+  --night: var(--spruce);
+  --night-2: var(--spruce-2);
+  --on-night: var(--on-spruce);
+  --on-night-soft: var(--on-spruce-soft);
+  --on-night-faint: var(--on-spruce-faint);
+  --night-line: var(--spruce-line);
+  --field: var(--spruce);
+  --on-field: var(--on-spruce);
+  --tracing: rgb(242 240 231 / 0.9);
+  --tracing-solid: #f2f0e7;
+  --tracing-edge: rgb(26 36 34 / 0.08);
+  --tracing-blur: 14px;
+
+  /* The booking sheet's header and the shared dark pieces: petrol (booking.css reads "forest"). */
+  --forest: var(--spruce);
+  --forest-2: var(--spruce-2);
+  --forest-3: var(--spruce-3);
+  --on-forest: var(--on-spruce);
+  --on-forest-soft: var(--on-spruce-soft);
+  --on-forest-faint: var(--on-spruce-faint);
+  --forest-line: rgb(242 240 231 / 0.22);
+  --forest-line-strong: rgb(242 240 231 / 0.55);
+  --light: #ffffff;
+
+  /* Owner-editable (brand.accent) — set on <html> at run time: pin-flag yellow.
+     A BRIGHT colour that carries INK text (the editor checks any new colour at 4.5:1 against ink):
+     main buttons, the flags, the highlighter stroke, the chosen answer, day and time. Never small text
+     on paper (it is a fill); on petrol it may colour display words. */
+  --accent: #f5c518;         /* pin-flag yellow — ink on it 10.4:1; as text on petrol 9.6:1 */
+  --accent-strong: color-mix(in oklab, var(--accent) 88%, #000);
+  --accent-deep: color-mix(in oklab, var(--accent) 55%, #000);
+  --accent-ink: var(--ink);          /* "accent" text on paper is ink: the yellow is a fill there */
+  --accent-on-ink: var(--accent);    /* accent words on petrol */
+  --accent-tint: color-mix(in oklab, var(--accent) 22%, var(--raised));
+  --accent-wash: color-mix(in oklab, var(--accent) 10%, var(--raised));
+  --accent-glow: var(--accent);
+  --accent-mark: color-mix(in oklab, var(--accent) 78%, transparent); /* the highlighter stroke */
+  --on-accent: var(--ink);
+  --on-accent-soft: var(--ink-soft);
+  --accent-text: var(--ink);         /* links on the paper pages: ink, underlined in the accent */
+  --accent-edge: var(--ink);
+  --accent-line: var(--ink);
+  --focus: var(--ink);
+  --keyline: rgb(26 36 34 / 0.9);
+
+  /* Buttons: pin-flag yellow with ink letters; ink on hover. */
+  --button: var(--accent);
+  --button-hover: var(--ink);
+  --on-button: var(--ink);
+  --on-button-hover: var(--paper);
+
+  /* Kept for the shared booking styles (the scaffold's ornament tokens). */
+  --sight-color: var(--ink);
+  --sight-w: 2.75rem;
+  --sight-tick: 0.5625rem;
+  --sight-rule: 1px;
+  --staff-height: 2px;
+  --staff: linear-gradient(90deg, var(--accent) 0 100%);
+  --staff-on-dark: var(--staff);
+  --ticks-on-dark: var(--staff);
+  --tick-tall: var(--staff-height);
+  --marker-bar: 0.375rem;
+
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-display: 'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif;
+  --font-text: 'Public Sans Variable', 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans-display: var(--font-text);
+  --font-label: var(--font-text);
+  --font-mono: 'Azeret Mono Variable', 'Azeret Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-micro: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1rem, 0.97rem + 0.14vw, 1.0938rem);
+  --text-lg: clamp(1.0938rem, 1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl: clamp(2.25rem, 1.5rem + 2.8vw, 4.25rem);
+  --text-3xl: clamp(2.375rem, 1.5rem + 3.2vw, 4.75rem);   /* section titles */
+  /* The first screen's headline: by width AND by height, so it always leaves room for the action. */
+  --text-hero: clamp(2.75rem, min(9vw, 11svh), 7.5rem);
+  --text-answer: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); /* the chosen answer on the shots card */
+  --text-mega: clamp(5rem, 22vw, 26rem);                 /* the name in the footer */
+  --text-numeral: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  --text-code: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  --text-step: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --text-sheet: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-service: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-figure: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-price: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-fact: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-wordmark: 1.125rem;
+  --text-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-label: 0.75rem;
+
+  --leading-display: 1;
+  --leading-heading: 1;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-button: 0.005em;
+  --tracking-code: 0.42em;
+  --tracking-tag: 0.1em;
+  --tracking-wordmark: 0;
+  --tracking-mono: 0.01em;
+  --tracking-label: 0.14em;
+
+  --weight-text: 400;
+  --weight-strong: 680;
+  --weight-medium: 560;
+  --weight-display: 600;     /* Zilla Slab semibold — the headings */
+  --weight-headword: 700;    /* the wordmark and the big figures */
+  --stretch-headword: 100%;
+  --weight-light: 360;
+  --weight-sans-display: 600;
+  --weight-squeeze: 500;
+  --weight-load-from: 500;
+  --weight-mark: 700;        /* the wordmark */
+
+  --stretch-display: 100%;
+  --stretch-squeeze: 100%;
+  --stretch-start: 100%;
+  --stretch-label: 100%;
+  --stretch-text: 100%;
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-display);
+  --heading-stretch: 100%;
+  --heading-tracking: -0.01em;
+  --heading-light-weight: 360;
+
+  --measure: 62ch;
+  --measure-lede: 42ch;
+  --measure-title: 16ch;
+
+  /* The line: its weight on the page, in drawings, and how fast it is drawn. */
+  --line-w: 1.5px;
+  --line-w-fine: 1.15px;
+  --line-w-bold: 2px;
+
+  /* ── Space ──────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8.5rem;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  /* Vertical rhythm: three section paddings and one heading gap. */
+  --section-pad: clamp(4.5rem, 2rem + 5vw, 8.5rem);
+  --section-pad-feature: clamp(4rem, 2rem + 4.4vw, 7.5rem);
+  --section-pad-compact: clamp(3.5rem, 1.75rem + 3.4vw, 6rem);
+  --head-gap: clamp(2.25rem, 1.25rem + 2.8vw, 4.5rem);
+  --desk-pad: clamp(var(--space-5), 4vw, var(--space-8));
+  /* One centred shell for every section, header and band: words and photographs never drift to the
+     screen's edges on wide monitors — only the rails run edge to edge. */
+  --page-max: 100rem;
+  --header-height: 4.25rem;
+  --header-bar: 4.25rem;
+  --sheet-width: 60rem;
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --tap: 2.75rem;
+  --control: 3.25rem;
+  --input: 3rem;
+  --chip: 2.75rem;
+  --day-cell: 2.75rem;
+  --day-card-w: 4rem;
+  --day-card-h: 5.25rem;
+  --dot: 0.3125rem;
+  --drop: 0.75rem;
+  --edge: 3px;
+  --hairline: 1px;
+  --rule-strong: 2px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --logo-height: 1.875rem;
+  --logo-max: 11rem;
+  --summary-width: 17rem;
+  --time-min: 6rem;
+  --label-col: 7rem;
+  --form-max: 34rem;
+  --code-width: 15rem;
+  --code-height: 4rem;
+  --sticky-offset: 6rem;
+  --status-dot: 0.5rem;
+  --skeleton-block: 20rem;
+  --skeleton-times: 9rem;
+
+  --label-col-wide: clamp(7.5rem, 3rem + 7vw, 13rem);
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Photographs like prints tucked into the book; buttons squared like a scorecard's cells. */
+  --radius-0: 0;
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-card: 4px;
+  --radius-photo: 2px;
+  --radius-photo-soft: 2px;
+  --radius-sign: 0.25rem;
+  --radius-button: 4px;
+  --radius-nail: 50%;
+  --radius-pill: 999px;
+  --shadow-soft: 0 -0.5rem 1.5rem var(--scrim);
+  --shadow-top: 0 0.5rem 1.5rem var(--scrim);
+  --shadow-print: 0 1.75rem 3rem -1.75rem rgb(10 22 24 / 0.38);
+  --shadow-sheet-paper: 0 1.25rem 2.5rem -1.25rem rgb(20 20 20 / 0.28), 0 0 0 1px var(--tracing-edge);
+  --shadow-sheet: -1.5rem 0 4rem rgb(18 18 18 / 0.25);
+  --shadow-option: 0 0.75rem 1.5rem -0.75rem rgb(20 20 20 / 0.3);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-quick: 180ms;
+  --dur-step: 320ms;
+  --dur-enter: 900ms;
+  --dur-photo: 1100ms;
+  --dur-glide: 1400ms;
+  --dur-load: 900ms;         /* the highlighter stroke pulled under a heading's words */
+  --dur-draw: 1100ms;        /* the shot line drawn to the lit part of the hole */
+  --dur-sheet: 420ms;
+  --stagger: 90ms;
+  --dur-shimmer: 1600ms;
+  --dur-spin: 900ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A ball landing: quick, then slow. */
+  --ease-spring: cubic-bezier(0.25, 1, 0.4, 1);
+  --ease-stretch: var(--ease-spring);
+  --glide-from: -6%;
+  --rise: 1.25rem;
+  --slide: -1.75rem;
+  --settle-scale: 1.03;
+  --hover-scale: 1.02;
+
+  /* ── Layers ─────────────────────────────────────────────── */
+  --layer-sticky: 5;
+  --layer-banner: 10;
+  --layer-header: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-quick: 1ms;
+    --dur-step: 1ms;
+    --dur-enter: 1ms;
+    --dur-photo: 1ms;
+    --dur-glide: 1ms;
+    --dur-load: 1ms;
+    --dur-draw: 1ms;
+    --dur-sheet: 1ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    --slide: 0px;
+    --glide-from: 0%;
+    --settle-scale: 1;
+    --hover-scale: 1;
+    --weight-load-from: var(--weight-squeeze);
+  }
+}

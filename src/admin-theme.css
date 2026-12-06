@@ -1,0 +1,9 @@
+/*
+ * The packaged dashboard keeps its own design. The site brands it with one
+ * thing — its accent, per appearance (INTEGRATION.md §10). Yardage Book's accent
+ * is pin-flag yellow, a bright colour that carries ink text — the same fill
+ * with ink letters in both appearances. Owner monogram, primary buttons,
+ * Confirm, focus rings, selection and the schedule's "now" line follow it.
+ */
+:root .pbe-admin[data-mode='light'] { --pbe-accent: #f5c518; --pbe-accent-text: #1a2422; } /* ink on pin-flag yellow ≈10:1 */
+:root .pbe-admin[data-mode='dark']  { --pbe-accent: #f5c518; --pbe-accent-text: #1a2422; } /* ink on pin-flag yellow ≈10:1 */
